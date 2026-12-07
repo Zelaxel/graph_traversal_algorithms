@@ -122,6 +122,10 @@ def branch_and_bound_graph_search(problem):
     """Search the the nodes with the lowest path cost first. [p 74]"""
     return graph_search(problem, PriorityQueue(compare=lambda a, b: a.path_cost - b.path_cost))
 
+def subestimation_branch_and_bound_graph_search(problem):
+    """Search the the nodes with the lowest distance first. [p 74]"""
+    return graph_search(problem, PriorityQueue(compare=lambda a, b: (a.path_cost + problem.h(a)) - (b.path_cost(b))))
+
 # _____________________________________________________________________________
 # The remainder of this file implements examples for the search algorithms.
 
