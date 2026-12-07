@@ -116,9 +116,11 @@ def breadth_first_graph_search(problem):
 
 def depth_first_graph_search(problem):
     """Search the deepest nodes in the search tree first. [p 74]"""
-    return graph_search(problem, Stack())
+    return graph_search(problem, Stack()) # Stack -> fringe
 
-
+def branch_and_bound_graph_search(problem):
+    """Search the the nodes with the lowest path cost first. [p 74]"""
+    return graph_search(problem, PriorityQueue(compare=lambda a, b: a.path_cost - b.path_cost))
 
 # _____________________________________________________________________________
 # The remainder of this file implements examples for the search algorithms.

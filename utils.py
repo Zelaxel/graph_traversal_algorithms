@@ -543,6 +543,36 @@ class FIFOQueue(Queue):
             self.start = 0
         return e
 
+class PriorityQueue(Queue):
+    """A priority Queue."""
+
+    def __init__(self, compare):
+        """Set priority with compare ecuation."""
+        self.A = []
+        self.start = 0
+        self.f = compare
+
+    def append(self, item):
+        for i in range(len(self.A)):
+            if self.f(item, self.A[i]) < 0:
+                self.A.insert(i, item)
+        self.A.append(item)
+
+    def __len__(self):
+        return len(self.A) - self.start
+
+    def extend(self, items):
+        self.A.extend(items)
+
+    def pop(self):
+        e = self.A[self.start]
+        self.start += 1
+        if self.start > 5 and self.start > len(self.A) / 2:
+            self.A = self.A[self.start:]
+            self.start = 0
+        return e
+
+    
 
 
 ## Fig: The idea is we can define things like Fig[3,10] later.
