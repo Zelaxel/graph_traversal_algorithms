@@ -1,0 +1,7 @@
+[project]
+name = "graph-traversal-algorithms"
+version = "0.1.0"
+description = "Graph traversal algorithms college excersise."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
