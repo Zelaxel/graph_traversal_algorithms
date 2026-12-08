@@ -556,6 +556,7 @@ class PriorityQueue(Queue):
         for i in range(len(self.A)):
             if self.f(item, self.A[i]) < 0:
                 self.A.insert(i, item)
+                return
         self.A.append(item)
 
     def __len__(self):
