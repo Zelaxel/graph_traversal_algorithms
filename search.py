@@ -99,13 +99,17 @@ def graph_search(problem, fringe):
     If two paths reach a state, only use the best one. [Fig. 3.18]"""
     closed = {}
     fringe.append(Node(problem.initial))
+    data={"generated": 1, "visited": 0}
     while fringe:
         node = fringe.pop()
+        data["visited"] += 1
         if problem.goal_test(node.state):
-            return node
+            return node, data
         if node.state not in closed:
             closed[node.state] = True
-            fringe.extend(node.expand(problem))
+            extended = node.expand(problem)
+            fringe.extend(extended)
+            data["generated"] += len(extended)
     return None
 
 
