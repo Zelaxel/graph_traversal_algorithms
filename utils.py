@@ -1,4 +1,4 @@
-
+import math
 #______________________________________________________________________________
 # Simple Data Structures: infinity, Dict, Struct
 
@@ -562,7 +562,8 @@ class PriorityQueue(Queue):
         return len(self.A) - self.start
 
     def extend(self, items):
-        self.A.extend(items)
+        for item in items:
+            self.append(item)
 
     def pop(self):
         e = self.A[self.start]
